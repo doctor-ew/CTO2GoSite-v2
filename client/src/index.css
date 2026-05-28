@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import './styles/cursor.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* CTO2Go v2 — cream + lime + ink */
+  --background: hsl(50 20% 95%);            /* warm cream #F2EFE6 */
+  --foreground: hsl(40 8% 7%);              /* near-black ink #0B0B0A */
+  --card: hsl(50 20% 97%);
+  --card-foreground: hsl(40 8% 7%);
+  --popover: hsl(50 20% 97%);
+  --popover-foreground: hsl(40 8% 7%);
+
+  /* Lime accent — oklch(0.91 0.18 120) ~ #C6F24E */
+  --primary: hsl(75 85% 63%);
+  --primary-foreground: hsl(40 8% 7%);
+
+  --secondary: hsl(40 6% 30%);
+  --secondary-foreground: hsl(50 20% 95%);
+  --muted: hsl(50 14% 90%);
+  --muted-foreground: hsl(40 6% 35%);
+  --accent: hsl(75 85% 63%);
+  --accent-foreground: hsl(40 8% 7%);
+  --destructive: hsl(356 80% 50%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(40 8% 80%);
+  --input: hsl(40 8% 80%);
+  --ring: hsl(75 85% 63%);
+
+  --chart-1: hsl(75 85% 63%);
+  --chart-2: hsl(40 8% 7%);
+  --chart-3: hsl(40 6% 35%);
+  --chart-4: hsl(40 8% 80%);
+  --chart-5: hsl(50 20% 95%);
+
+  --sidebar: hsl(50 14% 90%);
+  --sidebar-foreground: hsl(40 8% 7%);
+  --sidebar-primary: hsl(75 85% 63%);
+  --sidebar-primary-foreground: hsl(40 8% 7%);
+  --sidebar-accent: hsl(50 14% 85%);
+  --sidebar-accent-foreground: hsl(40 8% 7%);
+  --sidebar-border: hsl(40 8% 80%);
+  --sidebar-ring: hsl(75 85% 63%);
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', Menlo, monospace;
+
+  --radius: 0.5rem;
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+
+  /* Section backgrounds */
+  --hero-gradient-from: hsl(40 8% 7%);
+  --hero-gradient-via: hsl(40 8% 12%);
+  --hero-gradient-to: hsl(40 8% 7%);
+  --contact-bg: hsl(40 8% 7%);
+  --footer-bg: hsl(40 8% 5%);
+}
+
+.dark {
+  --background: hsl(40 8% 7%);              /* near-black ink */
+  --foreground: hsl(50 20% 95%);            /* cream */
+  --card: hsl(40 8% 10%);
+  --card-foreground: hsl(50 20% 95%);
+  --popover: hsl(40 8% 10%);
+  --popover-foreground: hsl(50 20% 95%);
+
+  --primary: hsl(75 85% 63%);
+  --primary-foreground: hsl(40 8% 7%);
+
+  --secondary: hsl(50 10% 70%);
+  --secondary-foreground: hsl(40 8% 7%);
+  --muted: hsl(40 8% 12%);
+  --muted-foreground: hsl(50 10% 65%);
+  --accent: hsl(75 85% 63%);
+  --accent-foreground: hsl(40 8% 7%);
+
+  --destructive: hsl(356 80% 50%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(40 8% 18%);
+  --input: hsl(40 8% 18%);
+  --ring: hsl(75 85% 63%);
+
+  --sidebar: hsl(40 8% 10%);
+  --sidebar-foreground: hsl(50 20% 95%);
+  --sidebar-primary: hsl(75 85% 63%);
+  --sidebar-primary-foreground: hsl(40 8% 7%);
+  --sidebar-accent: hsl(40 8% 14%);
+  --sidebar-accent-foreground: hsl(50 20% 95%);
+  --sidebar-border: hsl(40 8% 18%);
+  --sidebar-ring: hsl(75 85% 63%);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply font-sans antialiased bg-background text-foreground; }
+
+  ::selection {
+    background: hsl(75 85% 63%);
+    color: hsl(40 8% 7%);
+  }
+}
+
+@layer components {
+  .hero-gradient {
+    background: var(--hero-gradient-from);
+  }
+
+  /* Service & engagement cards */
+  .service-card {
+    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    border: 1px solid var(--border);
+    background: var(--card);
+  }
+  .service-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+    box-shadow: 0 14px 40px -18px hsl(75 85% 50% / 0.4);
+  }
+
+  .nav-link {
+    transition: color 0.2s ease;
+    position: relative;
+  }
+  .nav-link:hover { color: var(--primary); }
+
+  /* Hairline divider */
+  .hairline {
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Mono eyebrow label */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--muted-foreground);
+  }
+
+  /* Scrolling marquee strip */
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+
+  /* Lime underline reveal */
+  .lime-underline {
+    background-image: linear-gradient(transparent 60%, hsl(75 85% 63% / 0.45) 60%);
+    background-repeat: no-repeat;
+  }
+
+  /* Dotted orbit ring */
+  .orbit-ring {
+    border: 1.5px dashed var(--foreground);
+    border-radius: 9999px;
+    opacity: 0.35;
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 40s linear infinite; }
+
+@keyframes orbit-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-orbit { animation: orbit-spin 24s linear infinite; }
+
+@keyframes orbit-spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+.animate-orbit-reverse { animation: orbit-spin-reverse 38s linear infinite; }
